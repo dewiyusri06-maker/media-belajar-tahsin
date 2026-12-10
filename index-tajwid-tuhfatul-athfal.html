@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal Media Belajar Tajwid Tuhfatul Athfal - Tahsin Ummahat Bunyu</title>
+<style>
+  :root {
+    --bg-main: #fcf9f6;
+    --bg-card: #ffffff;
+    --pastel-pink: #fce4ec;
+    --pastel-pink-dark: #f48fb1;
+    --pastel-mint: #e0f2f1;
+    --pastel-mint-dark: #80cbc4;
+    --pastel-lavender: #ede7f6;
+    --pastel-lavender-dark: #b39ddb;
+    --pastel-peach: #fff3e0;
+    --pastel-peach-dark: #ffcc80;
+    --pastel-sky: #e1f5fe;
+    --pastel-sky-dark: #4fc3f7;
+    --pastel-sage: #e8f5e9;
+    --pastel-sage-dark: #81c784;
+    --text-main: #37474f;
+    --text-muted: #607d8b;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-main);
+    background-image: radial-gradient(#f8bbd0 1.2px, transparent 1.2px), radial-gradient(#b2dfdb 1.2px, var(--bg-main) 1.2px);
+    background-size: 44px 44px;
+    background-position: 0 0, 22px 22px;
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  header {
+    width: 100%;
+    background: linear-gradient(135deg, var(--pastel-lavender), var(--pastel-pink), var(--pastel-mint));
+    padding: 28px 16px;
+    text-align: center;
+    border-bottom: 3px solid var(--pastel-lavender-dark);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+  }
+
+  .ornament-row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .geo-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+
+  .geo-dot.pink { background-color: var(--pastel-pink-dark); }
+  .geo-dot.mint { background-color: var(--pastel-mint-dark); }
+  .geo-dot.lav { background-color: var(--pastel-lavender-dark); }
+  .geo-dot.peach { background-color: var(--pastel-peach-dark); }
+  .geo-dot.sky { background-color: var(--pastel-sky-dark); }
+
+  header h1 {
+    font-size: 1.85rem;
+    color: #4527a0;
+    letter-spacing: 0.4px;
+    margin-bottom: 6px;
+  }
+
+  header p {
+    font-size: 1rem;
+    color: #5e35b1;
+    font-weight: 500;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  main {
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 28px 16px 36px;
+    flex: 1;
+  }
+
+  .info-banner {
+    background: #ffffff;
+    border: 2px solid var(--pastel-lavender);
+    border-radius: 20px;
+    padding: 18px 22px;
+    margin-bottom: 24px;
+    box-shadow: 0 6px 18px rgba(179, 157, 219, 0.14);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .info-banner-text h2 {
+    font-size: 1.15rem;
+    color: #311b92;
+    margin-bottom: 4px;
+  }
+
+  .info-banner-text p {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  .badge-folder {
+    background: var(--pastel-peach);
+    border: 1.5px solid var(--pastel-peach-dark);
+    color: #e65100;
+    padding: 8px 14px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .modules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+
+  .module-card {
+    background: var(--bg-card);
+    border-radius: 22px;
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: 2px solid transparent;
+  }
+
+  .module-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.08);
+  }
+
+  .card-pink { border-color: var(--pastel-pink-dark); }
+  .card-mint { border-color: var(--pastel-mint-dark); }
+  .card-lav { border-color: var(--pastel-lavender-dark); }
+  .card-peach { border-color: var(--pastel-peach-dark); }
+  .card-sky { border-color: var(--pastel-sky-dark); }
+  .card-sage { border-color: var(--pastel-sage-dark); }
+
+  .card-tag {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 99px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    width: fit-content;
+  }
+
+  .tag-pink { background: var(--pastel-pink); color: #880e4f; }
+  .tag-mint { background: var(--pastel-mint); color: #004d40; }
+  .tag-lav { background: var(--pastel-lavender); color: #4527a0; }
+  .tag-peach { background: var(--pastel-peach); color: #e65100; }
+  .tag-sky { background: var(--pastel-sky); color: #01579b; }
+  .tag-sage { background: var(--pastel-sage); color: #1b5e20; }
+
+  .module-card h3 {
+    font-size: 1.2rem;
+    color: var(--text-main);
+    margin-bottom: 8px;
+    line-height: 1.35;
+  }
+
+  .arabic-preview {
+    font-family: 'Traditional Arabic', 'Amiri', serif;
+    font-size: 1.35rem;
+    direction: rtl;
+    text-align: right;
+    background: #fafafa;
+    padding: 8px 12px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    color: #37474f;
+    border: 1px dashed #cfd8dc;
+  }
+
+  .module-card p {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+    margin-bottom: 18px;
+    flex: 1;
+  }
+
+  .btn-open {
+    display: block;
+    width: 100%;
+    text-align: center;
+    text-decoration: none;
+    padding: 12px 16px;
+    border-radius: 14px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: #ffffff;
+    transition: opacity 0.2s, transform 0.15s;
+  }
+
+  .btn-open:hover {
+    opacity: 0.92;
+    transform: translateY(-1px);
+  }
+
+  .btn-pink { background: linear-gradient(135deg, #f06292, #ba68c8); }
+  .btn-mint { background: linear-gradient(135deg, #4db6ac, #81c784); }
+  .btn-lav { background: linear-gradient(135deg, #9575cd, #f06292); }
+  .btn-peach { background: linear-gradient(135deg, #ffa726, #4db6ac); }
+  .btn-sky { background: linear-gradient(135deg, #29b6f6, #7e57c2); }
+  .btn-sage { background: linear-gradient(135deg, #66bb6a, #f06292); }
+
+  footer {
+    width: 100%;
+    text-align: center;
+    padding: 18px 16px;
+    background: var(--pastel-lavender);
+    border-top: 2px solid var(--pastel-lavender-dark);
+    color: #4527a0;
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="ornament-row">
+    <span class="geo-dot pink"></span>
+    <span class="geo-dot mint"></span>
+    <span class="geo-dot lav"></span>
+    <span class="geo-dot peach"></span>
+    <span class="geo-dot sky"></span>
+  </div>
+  <h1>Media Belajar Tajwid Tuhfatul Athfal</h1>
+  <p>Kumpulan Game Kuis Interaktif Dilengkapi Pembahasan & Syahid Bait Matan</p>
+</header>
+
+<main>
+  <div class="info-banner">
+    <div class="info-banner-text">
+      <h2>Selamat Datang di Portal Belajar Tajwid</h2>
+      <p>Pilih salah satu bab di bawah ini untuk memulai latihan. Simpan seluruh file HTML dalam satu folder yang sama agar tombol dapat langsung membuka setiap permainan.</p>
+    </div>
+    <div class="badge-folder">5 Bab Lengkap • Siap Offline</div>
+  </div>
+
+  <div class="modules-grid">
+    <!-- Bab 1 -->
+    <div class="module-card card-pink">
+      <div>
+        <span class="card-tag tag-pink">Bab 1 • Tuhfatul Athfal</span>
+        <h3>Hukum Nun Sukun dan Tanwin</h3>
+        <div class="arabic-preview">لِلنُّونِ إِنْ تَسْكُنْ وَلِلتَّنْوِينِ ۞ أَرْبَعُ أَحْكَامٍ...</div>
+        <p>Latihan soal Idzhar Halqi, Idgham (Bighunnah & Bilaghunnah), Idzhar Mutlaq, Iqlab, serta Ikhfa Haqiqi.</p>
+      </div>
+      <a href="hukum-nun-sukun-dan-tanwin.html" class="btn-open btn-pink">Mulai Bab 1</a>
+    </div>
+
+    <!-- Bab 2 -->
+    <div class="module-card card-lav">
+      <div>
+        <span class="card-tag tag-lav">Bab 2 • Tuhfatul Athfal</span>
+        <h3>Hukum Mim dan Nun Bertasydid</h3>
+        <div class="arabic-preview">وَغُنَّ مِيمًا ثُمَّ نُونًا شُدِّدَا ۞ وَسَمِّ كُلًّا حَرْفَ غُنَّةٍ...</div>
+        <p>Memahami kaidah Ghunnah Musyaddadah pada huruf Mim (مّ) dan Nun (نّ) bertasydid beserta makhrajnya.</p>
+      </div>
+      <a href="hukum-mim-dan-nun-bertasydid.html" class="btn-open btn-lav">Mulai Bab 2</a>
+    </div>
+
+    <!-- Bab 3 -->
+    <div class="module-card card-mint">
+      <div>
+        <span class="card-tag tag-mint">Bab 3 • Tuhfatul Athfal</span>
+        <h3>Hukum Mim Sukun</h3>
+        <div class="arabic-preview">وَالْمِيمُ إِنْ تَسْكُنْ تَجِي قَبْلَ الْهِجَا...</div>
+        <p>Latihan Ikhfa Syafawi, Idgham Mitslain (Mimi), dan Idzhar Syafawi termasuk peringatan pertemuan dengan Wawu & Fa'.</p>
+      </div>
+      <a href="hukum-mim-sukun.html" class="btn-open btn-mint">Mulai Bab 3</a>
+    </div>
+
+    <!-- Bab 4 -->
+    <div class="module-card card-peach">
+      <div>
+        <span class="card-tag tag-peach">Bab 4 • Tuhfatul Athfal</span>
+        <h3>Hukum Lam Alif-Lam & Lam Fi'il</h3>
+        <div class="arabic-preview">لِلَامِ أَلْ حَالَانِ قَبْلَ الْأَحْرُفِ...</div>
+        <p>Membedakan Idzhar Qamari (Al-Qamariyah), Idgham Syamsi (Asy-Syamsiyah), serta kaidah mutlak Lam Fi'il.</p>
+      </div>
+      <a href="hukum-lam-alif-lam-dan-lam-fiil.html" class="btn-open btn-peach">Mulai Bab 4</a>
+    </div>
+
+    <!-- Bab 5 -->
+    <div class="module-card card-sky">
+      <div>
+        <span class="card-tag tag-sky">Bab 5 • Tuhfatul Athfal</span>
+        <h3>Mitslain, Mutaqaribain, & Mutajanisain</h3>
+        <div class="arabic-preview">إِنْ فِي الصِّفَاتِ وَالْمَخَارِجِ اتَّفَقْ ۞ حَرْفَانِ...</div>
+        <p>Mengenal hubungan pertemuan dua huruf berdasarkan makhraj dan sifat, serta pembagian Shaghir dan Kabir.</p>
+      </div>
+      <a href="mitslain-mutaqaribain-mutajanisain.html" class="btn-open btn-sky">Mulai Bab 5</a>
+    </div>
+
+    <!-- Bab 6 -->
+    <div class="module-card card-sage">
+      <div>
+        <span class="card-tag tag-sage">Bab 6 • Tuhfatul Athfal</span>
+        <h3>Pembagian Hukum Mad</h3>
+        <div class="arabic-preview">وَالْمَدُّ أَصْلِيٌّ وَفَرْعِيٌّ لَهُ ۞ وَسَمِّ أَوَّلًا طَبِيعِيًّا...</div>
+        <p>Latihan Mad Asli (Thabi'i), Huruf Lin, Mad Wajib, Mad Jaiz, Mad 'Aridh Lissukun, Mad Badal, hingga Mad Lazim.</p>
+      </div>
+      <a href="pembagian-hukum-mad.html" class="btn-open btn-sage">Mulai Bab 6</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  By Tahsin Ummahat Bunyu
+</footer>
+
+</body>
+</html>

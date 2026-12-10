@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hukum Mitslain, Mutaqaribain, dan Mutajanisain - Tahsin Ummahat Bunyu</title>
+<style>
+  :root {
+    --bg-main: #f4f9fc;
+    --bg-card: #ffffff;
+    --pastel-sky: #e1f5fe;
+    --pastel-sky-dark: #4fc3f7;
+    --pastel-mint: #e0f2f1;
+    --pastel-mint-dark: #80cbc4;
+    --pastel-lavender: #ede7f6;
+    --pastel-lavender-dark: #b39ddb;
+    --pastel-peach: #fff3e0;
+    --pastel-peach-dark: #ffcc80;
+    --text-main: #37474f;
+    --text-muted: #607d8b;
+    --correct-bg: #e8f5e9;
+    --correct-border: #66bb6a;
+    --correct-text: #2e7d32;
+    --wrong-bg: #ffebee;
+    --wrong-border: #ef5350;
+    --wrong-text: #c62828;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-main);
+    background-image: radial-gradient(#b3e5fc 1.2px, transparent 1.2px), radial-gradient(#d1c4e9 1.2px, var(--bg-main) 1.2px);
+    background-size: 40px 40px;
+    background-position: 0 0, 20px 20px;
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  header {
+    width: 100%;
+    background: linear-gradient(135deg, var(--pastel-sky), var(--pastel-lavender));
+    padding: 20px 16px;
+    text-align: center;
+    border-bottom: 3px solid var(--pastel-sky-dark);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  }
+
+  header h1 {
+    font-size: 1.55rem;
+    color: #01579b;
+    letter-spacing: 0.4px;
+    margin-bottom: 4px;
+  }
+
+  header p {
+    font-size: 0.95rem;
+    color: #0277bd;
+    font-weight: 500;
+  }
+
+  main {
+    width: 100%;
+    max-width: 720px;
+    padding: 24px 16px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .card {
+    background: var(--bg-card);
+    border-radius: 24px;
+    padding: 28px 24px;
+    box-shadow: 0 8px 24px rgba(79, 195, 247, 0.2);
+    border: 2px solid var(--pastel-sky);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Ornamen geometris non-makhluk bernyawa */
+  .ornament-top {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .hex-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+  }
+
+  .hex-dot.sky { background-color: var(--pastel-sky-dark); }
+  .hex-dot.lav { background-color: var(--pastel-lavender-dark); }
+  .hex-dot.mint { background-color: var(--pastel-mint-dark); }
+  .hex-dot.peach { background-color: var(--pastel-peach-dark); }
+
+  .screen {
+    display: none;
+  }
+
+  .screen.active {
+    display: block;
+    animation: fadeIn 0.35s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .intro-box {
+    text-align: center;
+  }
+
+  .intro-box h2 {
+    font-size: 1.4rem;
+    color: #01579b;
+    margin-bottom: 12px;
+  }
+
+  .intro-box p {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+  }
+
+  .mode-selector {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .mode-btn {
+    background: var(--pastel-lavender);
+    border: 2px solid var(--pastel-lavender-dark);
+    color: #4527a0;
+    padding: 10px 16px;
+    border-radius: 14px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .mode-btn.selected, .mode-btn:hover {
+    background: var(--pastel-lavender-dark);
+    color: #ffffff;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #29b6f6, #7e57c2);
+    color: #ffffff;
+    border: none;
+    padding: 14px 32px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    border-radius: 16px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(41, 182, 246, 0.35);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(41, 182, 246, 0.45);
+  }
+
+  .status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--pastel-peach);
+    padding: 10px 16px;
+    border-radius: 14px;
+    margin-bottom: 20px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: #e65100;
+    border: 1px solid var(--pastel-peach-dark);
+  }
+
+  .question-category {
+    display: inline-block;
+    background: var(--pastel-mint);
+    color: #004d40;
+    padding: 4px 12px;
+    border-radius: 99px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .question-text {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+    line-height: 1.5;
+  }
+
+  .arabic-box {
+    background: #fafafa;
+    border: 2px dashed var(--pastel-sky-dark);
+    border-radius: 16px;
+    padding: 18px;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .arabic-text {
+    font-family: 'Traditional Arabic', 'Amiri', 'Scheherazade', serif;
+    font-size: 2.3rem;
+    color: #01579b;
+    direction: rtl;
+    line-height: 1.8;
+  }
+
+  .arabic-translit {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-top: 6px;
+    font-style: italic;
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  @media (max-width: 520px) {
+    .options-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .option-btn {
+    background: #ffffff;
+    border: 2px solid var(--pastel-sky-dark);
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-main);
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    background: var(--pastel-sky);
+    transform: translateY(-1px);
+  }
+
+  .option-btn:disabled {
+    cursor: default;
+  }
+
+  .option-btn.correct {
+    background: var(--correct-bg);
+    border-color: var(--correct-border);
+    color: var(--correct-text);
+  }
+
+  .option-btn.wrong {
+    background: var(--wrong-bg);
+    border-color: var(--wrong-border);
+    color: var(--wrong-text);
+  }
+
+  /* Kotak Pembahasan + Syahid Matan Tuhfatul Athfal */
+  .explanation-box {
+    display: none;
+    background: var(--pastel-lavender);
+    border: 2px solid var(--pastel-lavender-dark);
+    border-radius: 18px;
+    padding: 18px;
+    margin-top: 10px;
+    margin-bottom: 18px;
+    animation: fadeIn 0.3s ease;
+  }
+
+  .explanation-box.show {
+    display: block;
+  }
+
+  .exp-header {
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .exp-header.is-correct { color: var(--correct-text); }
+  .exp-header.is-wrong { color: var(--wrong-text); }
+
+  .exp-detail {
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: #263238;
+    margin-bottom: 14px;
+  }
+
+  .syahid-card {
+    background: #ffffff;
+    border-left: 4px solid #0288d1;
+    border-radius: 12px;
+    padding: 12px 14px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  }
+
+  .syahid-title {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #0277bd;
+    margin-bottom: 6px;
+  }
+
+  .syahid-arabic {
+    font-family: 'Traditional Arabic', 'Amiri', serif;
+    font-size: 1.55rem;
+    direction: rtl;
+    text-align: right;
+    color: #01579b;
+    line-height: 1.7;
+    margin-bottom: 6px;
+  }
+
+  .syahid-meaning {
+    font-size: 0.88rem;
+    color: #455a64;
+    font-style: italic;
+    line-height: 1.45;
+  }
+
+  .next-wrap {
+    text-align: right;
+  }
+
+  .result-box {
+    text-align: center;
+  }
+
+  .score-circle {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--pastel-sky), var(--pastel-mint));
+    border: 4px solid var(--pastel-sky-dark);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+  }
+
+  .score-num {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #01579b;
+  }
+
+  .score-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #0277bd;
+  }
+
+  .ringkasan-matan {
+    text-align: left;
+    background: var(--pastel-sky);
+    border-radius: 16px;
+    padding: 16px;
+    margin: 20px 0;
+  }
+
+  .ringkasan-matan h3 {
+    font-size: 1rem;
+    color: #01579b;
+    margin-bottom: 8px;
+  }
+
+  .ringkasan-matan ul {
+    padding-left: 20px;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: #37474f;
+  }
+
+  footer {
+    width: 100%;
+    text-align: center;
+    padding: 16px;
+    background: var(--pastel-sky);
+    border-top: 2px solid var(--pastel-sky-dark);
+    color: #01579b;
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Mitslain, Mutaqaribain, dan Mutajanisain</h1>
+  <p>Media Belajar Interaktif Tajwid Berdasarkan Matan Tuhfatul Athfal</p>
+</header>
+
+<main>
+  <div class="card">
+    <div class="ornament-top">
+      <span class="hex-dot sky"></span>
+      <span class="hex-dot lav"></span>
+      <span class="hex-dot mint"></span>
+      <span class="hex-dot peach"></span>
+    </div>
+
+    <!-- Layar Mulai -->
+    <div id="start-screen" class="screen active intro-box">
+      <h2>Ahlan wa Sahlan!</h2>
+      <p>Uji pemahamanmu tentang <strong>Hukum Mitslain, Mutaqaribain, dan Mutajanisain</strong> beserta pembagian <em>Shaghir</em> dan <em>Kabir</em>. Setiap selesai memilih jawaban, kamu akan melihat kotak pembahasan lengkap dengan syahid bait matan <em>Tuhfatul Athfal</em>.</p>
+
+      <div class="mode-selector">
+        <button class="mode-btn selected" onclick="selectCount(5, this)">5 Soal Latihan</button>
+        <button class="mode-btn" onclick="selectCount(10, this)">10 Soal Latihan</button>
+        <button class="mode-btn" onclick="selectCount(12, this)">12 Soal Lengkap</button>
+      </div>
+
+      <button class="btn-primary" onclick="startGame()">Mulai Belajar</button>
+    </div>
+
+    <!-- Layar Kuis -->
+    <div id="quiz-screen" class="screen">
+      <div class="status-bar">
+        <span id="progress-text">Soal 1 / 5</span>
+        <span id="score-text">Skor: 0</span>
+      </div>
+
+      <span id="q-category" class="question-category">Hubungan Dua Huruf</span>
+      <div id="q-prompt" class="question-text">Perhatikan lafaz berikut ini:</div>
+
+      <div id="arabic-container" class="arabic-box">
+        <div id="q-arabic" class="arabic-text">اضْرِبْ بِعَصَاكَ</div>
+        <div id="q-translit" class="arabic-translit">Ba' sukun (بْ) bertemu Ba' berharakat (بِ)</div>
+      </div>
+
+      <div id="options-container" class="options-grid"></div>
+
+      <!-- Kotak Pembahasan -->
+      <div id="explanation-box" class="explanation-box">
+        <div id="exp-header" class="exp-header">Pembahasan</div>
+        <div id="exp-detail" class="exp-detail"></div>
+        <div class="syahid-card">
+          <div class="syahid-title">Syahid Matan Tuhfatul Athfal</div>
+          <div id="syahid-arabic" class="syahid-arabic"></div>
+          <div id="syahid-meaning" class="syahid-meaning"></div>
+        </div>
+      </div>
+
+      <div class="next-wrap">
+        <button id="next-btn" class="btn-primary" style="display:none;" onclick="nextQuestion()">Soal Berikutnya</button>
+      </div>
+    </div>
+
+    <!-- Layar Hasil -->
+    <div id="result-screen" class="screen result-box">
+      <h2>Alhamdulillah, Selesai!</h2>
+      <p style="margin-bottom:16px; color:var(--text-muted);">Berikut hasil latihanmu pada materi Mitslain, Mutaqaribain, dan Mutajanisain:</p>
+
+      <div class="score-circle">
+        <span id="final-score" class="score-num">100</span>
+        <span class="score-label">NILAI AKHIR</span>
+      </div>
+
+      <p id="result-feedback" style="font-weight:600; font-size:1.05rem; margin-bottom:12px;"></p>
+
+      <div class="ringkasan-matan">
+        <h3>Ringkasan Pertemuan Dua Huruf:</h3>
+        <ul>
+          <li><strong>Mitslain (المِثْلَان):</strong> Dua huruf yang sama sifat dan makhrajnya (contoh: بْ bertemu ب).</li>
+          <li><strong>Mutaqaribain (المُتَقَارِبَان):</strong> Dua huruf yang berdekatan makhraj dan sifatnya (contoh: قْ bertemu ك pada أَلَمْ نَخْلُقْكُمْ).</li>
+          <li><strong>Mutajanisain (المُتَجَانِسَان):</strong> Dua huruf yang sama makhrajnya namun berbeda sifatnya (contoh: تْ bertemu ط atau ذْ bertemu ظ).</li>
+          <li><strong>Shaghir vs Kabir:</strong> Jika huruf pertama sukun & kedua berharakat disebut <strong>Shaghir</strong>; jika keduanya berharakat disebut <strong>Kabir</strong> (dibaca Idzhar menurut riwayat Hafsh 'an 'Ashim).</li>
+        </ul>
+      </div>
+
+      <button class="btn-primary" onclick="resetGame()">Main Lagi</button>
+    </div>
+  </div>
+</main>
+
+<footer>
+  By Tahsin Ummahat Bunyu
+</footer>
+
+<script>
+  const syahidData = {
+    mitslain: {
+      arabic: "إِنْ فِي الصِّفَاتِ وَالْمَخَارِجِ اتَّفَقْ ۞ حَرْفَانِ فَالْمِثْلَانِ فِيهِمَا أَحَقْ",
+      meaning: "“Jika dua huruf bersepakat (sama) dalam sifat dan makhrajnya, maka istilah Mitslain (dua huruf yang semisal) lebih berhak disematkan pada keduanya.”"
+    },
+    mutaqaribain: {
+      arabic: "وَإِنْ يَكُونَا مَخْرَجًا تَقَارَبَا ۞ وَفِي الصِّفَاتِ اخْتَلَفَا يُلَقَّبَا\nمُتْقَارِبَيْنِ...",
+      meaning: "“Dan jika dua huruf berdekatan makhrajnya serta berbeda sifatnya, maka keduanya dijuluki Mutaqaribain...”"
+    },
+    mutajanisain: {
+      arabic: "...أَوْ يَكُونَا اتَّفَقَا ۞ فِي مَخْرَجٍ دُونَ الصِّفَاتِ حُقِّقَا\nبِالْمُتَجَانِسَيْنِ...",
+      meaning: "“...Atau jika dua huruf bersepakat (sama) pada satu makhraj namun berbeda sifatnya, maka dipastikan keduanya dinamakan Mutajanisain...”"
+    },
+    shaghir_kabir: {
+      arabic: "...ثُمَّ إِنْ سَكَنْ ۞ أَوَّلُ كُلٍّ فَالصَّغِيرَ سَمِّيَنْ\nأَوْ حُرِّكَ الْحَرْفَانِ فِي كُلٍّ فَقُلْ ۞ كُلٌّ كَبِيرٌ وَافْهَمَنْهُ بِالْمُثُلْ",
+      meaning: "“...Kemudian jika huruf pertama pada masing-masing bagian itu sukun, maka namakanlah Shaghir (kecil). Atau jika kedua hurufnya sama-sama berharakat pada setiap bagian, maka katakanlah semuanya Kabir (besar) dan pahamilah dengan contoh-contoh.”"
+    }
+  };
+
+  const questionBank = [
+    {
+      category: "Definisi & Istilah",
+      prompt: "Dua huruf yang sama persis baik makhraj maupun sifatnya disebut...",
+      arabic: "فَالْمِثْلَانِ فِيهِمَا أَحَقْ",
+      translit: "Pertemuan huruf yang identik (seperti دْ dengan د)",
+      options: ["Mitslain", "Mutaqaribain", "Mutajanisain", "Mutaba'idain"],
+      answer: "Mitslain",
+      explanation: "Mitslain adalah bertemunya dua huruf yang sama makhraj dan sifatnya, baik sama dalam tulisan maupun pengucapannya.",
+      syahid: "mitslain"
+    },
+    {
+      category: "Definisi & Istilah",
+      prompt: "Dua huruf yang sama makhrajnya namun berbeda sifatnya dinamakan...",
+      arabic: "بِالْمُتَجَانِسَيْنِ",
+      translit: "Satu makhraj, beda sifat (seperti ت، د، ط)",
+      options: ["Mutajanisain", "Mitslain", "Mutaqaribain", "Idzhar Mutlaq"],
+      answer: "Mutajanisain",
+      explanation: "Mutajanisain adalah pertemuan dua huruf yang keluar dari satu makhraj yang sama tetapi memiliki sifat yang berbeda.",
+      syahid: "mutajanisain"
+    },
+    {
+      category: "Definisi & Istilah",
+      prompt: "Dua huruf yang berdekatan makhraj dan sifatnya disebut...",
+      arabic: "مُتْقَارِبَيْنِ",
+      translit: "Makhraj dan sifat berdekatan (seperti ق dan ك)",
+      options: ["Mutaqaribain", "Mitslain", "Mutajanisain", "Ikhfa Syafawi"],
+      answer: "Mutaqaribain",
+      explanation: "Mutaqaribain adalah bertemunya dua huruf yang makhraj dan sifatnya saling berdekatan.",
+      syahid: "mutaqaribain"
+    },
+    {
+      category: "Pembagian Shaghir & Kabir",
+      prompt: "Apabila huruf pertama sukun dan huruf kedua berharakat pada pertemuan dua huruf, maka disebut...",
+      arabic: "فَالصَّغِيرَ سَمِّيَنْ",
+      translit: "Huruf pertama sukun, huruf kedua hidup",
+      options: ["Shaghir", "Kabir", "Muthlaq", "Lazim"],
+      answer: "Shaghir",
+      explanation: "Dinamakan Shaghir (kecil) karena huruf pertamanya sudah sukun sehingga lebih ringan untuk langsung di-idgham-kan ke huruf kedua.",
+      syahid: "shaghir_kabir"
+    },
+    {
+      category: "Pembagian Shaghir & Kabir",
+      prompt: "Apabila kedua huruf yang bertemu sama-sama berharakat (hidup), maka disebut...",
+      arabic: "كُلٌّ كَبِيرٌ",
+      translit: "Huruf pertama hidup, huruf kedua juga hidup",
+      options: ["Kabir", "Shaghir", "Muthlaq", "Mukhaﬀaf"],
+      answer: "Kabir",
+      explanation: "Dinamakan Kabir (besar) karena kedua hurufnya sama-sama berharakat. Dalam riwayat Hafsh 'an 'Ashim, hukum bacaannya adalah Idzhar (dibaca jelas).",
+      syahid: "shaghir_kabir"
+    },
+    {
+      category: "Analisis Lafaz",
+      prompt: "Perhatikan lafaz berikut ini. Pertemuan huruf Ba' sukun dan Ba' berharakat termasuk hukum...",
+      arabic: "اضْرِبْ بِعَصَاكَ",
+      translit: "Ba' sukun (بْ) bertemu Ba' kasrah (بِ)",
+      options: ["Idgham Mitslain Shaghir", "Idgham Mutajanisain Shaghir", "Idgham Mutaqaribain Shaghir", "Mitslain Kabir"],
+      answer: "Idgham Mitslain Shaghir",
+      explanation: "Huruf Ba' sukun (بْ) bertemu huruf Ba' berharakat (بِ) adalah dua huruf yang sama makhraj dan sifatnya, dengan huruf pertama sukun. Maka hukumnya Idgham Mitslain Shaghir.",
+      syahid: "mitslain"
+    },
+    {
+      category: "Analisis Lafaz",
+      prompt: "Tentukan hukum bacaan pada pertemuan huruf Dal sukun dan Ta' pada lafaz berikut:",
+      arabic: "قَدْ تَبَيَّنَ",
+      translit: "Dal sukun (دْ) bertemu Ta' (تَ) — satu makhraj di ujung lidah",
+      options: ["Idgham Mutajanisain Shaghir", "Idgham Mitslain Shaghir", "Idgham Mutaqaribain Shaghir", "Idzhar Qamari"],
+      answer: "Idgham Mutajanisain Shaghir",
+      explanation: "Huruf Dal (د) dan Ta' (ت) memiliki makhraj yang sama (ujung lidah dengan pangkal gigi seri atas) namun berbeda sifatnya. Maka dileburkan menjadi Idgham Mutajanisain Shaghir.",
+      syahid: "mutajanisain"
+    },
+    {
+      category: "Analisis Lafaz",
+      prompt: "Apa hukum bacaan pada pertemuan huruf Qaf sukun dan Kaf pada lafaz berikut?",
+      arabic: "أَلَمْ نَخْلُقْكُمْ",
+      translit: "Qaf sukun (قْ) bertemu Kaf (كُ) — pangkal lidah",
+      options: ["Idgham Mutaqaribain Shaghir", "Idgham Mitslain Shaghir", "Idgham Mutajanisain Shaghir", "Ikhfa Haqiqi"],
+      answer: "Idgham Mutaqaribain Shaghir",
+      explanation: "Huruf Qaf (ق) dan Kaf (ك) sama-sama keluar dari pangkal lidah dengan posisi berdekatan. Maka keduanya dileburkan menjadi Idgham Mutaqaribain Shaghir.",
+      syahid: "mutaqaribain"
+    },
+    {
+      category: "Analisis Lafaz",
+      prompt: "Perhatikan lafaz berikut ini. Pertemuan Ta' sukun dan Tha' termasuk hukum...",
+      arabic: "وَدَّتْ طَائِفَةٌ",
+      translit: "Ta' sukun (تْ) bertemu Tha' (طَ)",
+      options: ["Idgham Mutajanisain Shaghir", "Idgham Mitslain Shaghir", "Idgham Mutaqaribain Shaghir", "Idzhar Halqi"],
+      answer: "Idgham Mutajanisain Shaghir",
+      explanation: "Huruf Ta' (ت) dan Tha' (ط) berasal dari makhraj yang sama namun Tha' bersifat Isti'la dan Ithbaq. Keduanya dileburkan secara sempurna (Idgham Mutajanisain Shaghir).",
+      syahid: "mutajanisain"
+    },
+    {
+      category: "Analisis Lafaz",
+      prompt: "Bagaimana hukum pertemuan dua huruf Kaf yang sama-sama berharakat pada lafaz berikut?",
+      arabic: "مَنَاسِكَكُمْ",
+      translit: "Kaf berharakat (كَ) bertemu Kaf berharakat (كُ)",
+      options: ["Mitslain Kabir (Dibaca Idzhar)", "Idgham Mitslain Shaghir", "Mutajanisain Kabir", "Mutaqaribain Shaghir"],
+      answer: "Mitslain Kabir (Dibaca Idzhar)",
+      explanation: "Dua huruf Kaf yang bertemu sama-sama berharakat (مَنَاسِكَكُمْ), sehingga disebut Mitslain Kabir dan dibaca jelas (Idzhar) dalam riwayat Hafsh 'an 'Ashim.",
+      syahid: "shaghir_kabir"
+    },
+    {
+      category: "Analisis Lafaz",
+      prompt: "Pertemuan huruf Lam sukun dan Ra' pada lafaz berikut termasuk dalam hukum...",
+      arabic: "وَقُلْ رَبِّ",
+      translit: "Lam sukun (لْ) bertemu Ra' (رَ)",
+      options: ["Idgham Mutaqaribain Shaghir", "Idgham Mitslain Shaghir", "Idgham Mutajanisain Shaghir", "Idzhar Syafawi"],
+      answer: "Idgham Mutaqaribain Shaghir",
+      explanation: "Menurut jumhur ulama tajwid (termasuk Imam Al-Jazari), makhraj Lam (ل) dan Ra' (ر) saling berdekatan di ujung lidah, sehingga peleburannya disebut Idgham Mutaqaribain Shaghir.",
+      syahid: "mutaqaribain"
+    },
+    {
+      category: "Analisis Lafaz",
+      prompt: "Tentukan hukum bacaan pada pertemuan Dzal sukun dan Zha' pada lafaz berikut:",
+      arabic: "إِذْ ظَلَمُوا",
+      translit: "Dzal sukun (ذْ) bertemu Zha' (ظَ) — ujung lidah & ujung gigi seri atas",
+      options: ["Idgham Mutajanisain Shaghir", "Idgham Mitslain Shaghir", "Idgham Mutaqaribain Shaghir", "Ikhfa Haqiqi"],
+      answer: "Idgham Mutajanisain Shaghir",
+      explanation: "Huruf Dzal (ذ) dan Zha' (ظ) memiliki makhraj yang sama persis (ujung lidah bertemu ujung gigi seri atas) namun berbeda sifat, sehingga dilebur menjadi Idgham Mutajanisain Shaghir.",
+      syahid: "mutajanisain"
+    }
+  ];
+
+  let totalQuestions = 5;
+  let currentQuestions = [];
+  let currentIndex = 0;
+  let score = 0;
+
+  function selectCount(count, btn) {
+    totalQuestions = count;
+    document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+  }
+
+  function shuffle(array) {
+    const arr = [...array];
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
+  function switchScreen(screenId) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(screenId).classList.add('active');
+  }
+
+  function startGame() {
+    currentQuestions = shuffle(questionBank).slice(0, totalQuestions);
+    currentIndex = 0;
+    score = 0;
+    switchScreen('quiz-screen');
+    renderQuestion();
+  }
+
+  function renderQuestion() {
+    const q = currentQuestions[currentIndex];
+    document.getElementById('progress-text').textContent = `Soal ${currentIndex + 1} / ${totalQuestions}`;
+    document.getElementById('score-text').textContent = `Skor: ${score}`;
+    document.getElementById('q-category').textContent = q.category;
+    document.getElementById('q-prompt').textContent = q.prompt;
+    document.getElementById('q-arabic').textContent = q.arabic;
+    document.getElementById('q-translit').textContent = q.translit;
+
+    const expBox = document.getElementById('explanation-box');
+    expBox.classList.remove('show');
+    document.getElementById('next-btn').style.display = 'none';
+
+    const optionsContainer = document.getElementById('options-container');
+    optionsContainer.innerHTML = '';
+
+    const shuffledOptions = shuffle(q.options);
+    shuffledOptions.forEach(opt => {
+      const btn = document.createElement('button');
+      btn.className = 'option-btn';
+      btn.textContent = opt;
+      btn.onclick = () => checkAnswer(opt, btn);
+      optionsContainer.appendChild(btn);
+    });
+  }
+
+  function checkAnswer(selected, clickedBtn) {
+    const q = currentQuestions[currentIndex];
+    const isCorrect = selected === q.answer;
+    const allBtns = document.querySelectorAll('.option-btn');
+
+    allBtns.forEach(btn => {
+      btn.disabled = true;
+      if (btn.textContent === q.answer) {
+        btn.classList.add('correct');
+      }
+    });
+
+    const expHeader = document.getElementById('exp-header');
+    if (isCorrect) {
+      score++;
+      document.getElementById('score-text').textContent = `Skor: ${score}`;
+      expHeader.textContent = "MasyaAllah, Jawaban Benar!";
+      expHeader.className = "exp-header is-correct";
+    } else {
+      clickedBtn.classList.add('wrong');
+      expHeader.textContent = `Kurang Tepat — Jawaban Benar: ${q.answer}`;
+      expHeader.className = "exp-header is-wrong";
+    }
+
+    document.getElementById('exp-detail').textContent = q.explanation;
+
+    const syahid = syahidData[q.syahid];
+    document.getElementById('syahid-arabic').innerHTML = syahid.arabic.replace(/\n/g, '<br>');
+    document.getElementById('syahid-meaning').textContent = syahid.meaning;
+
+    document.getElementById('explanation-box').classList.add('show');
+
+    const nextBtn = document.getElementById('next-btn');
+    nextBtn.textContent = currentIndex < totalQuestions - 1 ? "Soal Berikutnya" : "Lihat Hasil Akhir";
+    nextBtn.style.display = 'inline-block';
+  }
+
+  function nextQuestion() {
+    currentIndex++;
+    if (currentIndex < totalQuestions) {
+      renderQuestion();
+    } else {
+      showResult();
+    }
+  }
+
+  function showResult() {
+    switchScreen('result-screen');
+    const finalPercent = Math.round((score / totalQuestions) * 100);
+    document.getElementById('final-score').textContent = finalPercent;
+
+    let feedback = "";
+    if (finalPercent === 100) {
+      feedback = "Mumtaz! Pemahamanmu tentang Mitslain, Mutaqaribain, dan Mutajanisain sangat luar biasa.";
+    } else if (finalPercent >= 70) {
+      feedback = "Jayyid Jiddan! Terus muroja'ah bait matan Tuhfatul Athfal agar semakin mantap.";
+    } else {
+      feedback = "Tetap semangat belajar! Ulangi latihan dan perhatikan syahid matannya.";
+    }
+    document.getElementById('result-feedback').textContent = `${feedback} (${score} benar dari ${totalQuestions} soal)`;
+  }
+
+  function resetGame() {
+    switchScreen('start-screen');
+  }
+</script>
+
+</body>
+</html>

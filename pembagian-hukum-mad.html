@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pembagian Hukum Mad - Tahsin Ummahat Bunyu</title>
+<style>
+  :root {
+    --bg-main: #f7fbf8;
+    --bg-card: #ffffff;
+    --pastel-sage: #e8f5e9;
+    --pastel-sage-dark: #81c784;
+    --pastel-pink: #fce4ec;
+    --pastel-pink-dark: #f48fb1;
+    --pastel-peach: #fff3e0;
+    --pastel-peach-dark: #ffcc80;
+    --pastel-lavender: #ede7f6;
+    --pastel-lavender-dark: #b39ddb;
+    --text-main: #37474f;
+    --text-muted: #607d8b;
+    --correct-bg: #e8f5e9;
+    --correct-border: #66bb6a;
+    --correct-text: #2e7d32;
+    --wrong-bg: #ffebee;
+    --wrong-border: #ef5350;
+    --wrong-text: #c62828;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-main);
+    background-image: radial-gradient(#c8e6c9 1.2px, transparent 1.2px), radial-gradient(#f8bbd0 1.2px, var(--bg-main) 1.2px);
+    background-size: 40px 40px;
+    background-position: 0 0, 20px 20px;
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  header {
+    width: 100%;
+    background: linear-gradient(135deg, var(--pastel-sage), var(--pastel-pink));
+    padding: 20px 16px;
+    text-align: center;
+    border-bottom: 3px solid var(--pastel-sage-dark);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  }
+
+  header h1 {
+    font-size: 1.65rem;
+    color: #1b5e20;
+    letter-spacing: 0.4px;
+    margin-bottom: 4px;
+  }
+
+  header p {
+    font-size: 0.95rem;
+    color: #2e7d32;
+    font-weight: 500;
+  }
+
+  main {
+    width: 100%;
+    max-width: 720px;
+    padding: 24px 16px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .card {
+    background: var(--bg-card);
+    border-radius: 24px;
+    padding: 28px 24px;
+    box-shadow: 0 8px 24px rgba(129, 199, 132, 0.22);
+    border: 2px solid var(--pastel-sage);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Ornamen geometris non-makhluk bernyawa */
+  .ornament-top {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .geo-pill {
+    width: 16px;
+    height: 8px;
+    border-radius: 99px;
+  }
+
+  .geo-pill.sage { background-color: var(--pastel-sage-dark); }
+  .geo-pill.pink { background-color: var(--pastel-pink-dark); }
+  .geo-pill.peach { background-color: var(--pastel-peach-dark); }
+  .geo-pill.lav { background-color: var(--pastel-lavender-dark); }
+
+  .screen {
+    display: none;
+  }
+
+  .screen.active {
+    display: block;
+    animation: fadeIn 0.35s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .intro-box {
+    text-align: center;
+  }
+
+  .intro-box h2 {
+    font-size: 1.4rem;
+    color: #1b5e20;
+    margin-bottom: 12px;
+  }
+
+  .intro-box p {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+  }
+
+  .mode-selector {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .mode-btn {
+    background: var(--pastel-pink);
+    border: 2px solid var(--pastel-pink-dark);
+    color: #880e4f;
+    padding: 10px 16px;
+    border-radius: 14px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .mode-btn.selected, .mode-btn:hover {
+    background: var(--pastel-pink-dark);
+    color: #ffffff;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #66bb6a, #f06292);
+    color: #ffffff;
+    border: none;
+    padding: 14px 32px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    border-radius: 16px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(102, 187, 106, 0.35);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(102, 187, 106, 0.45);
+  }
+
+  .status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--pastel-lavender);
+    padding: 10px 16px;
+    border-radius: 14px;
+    margin-bottom: 20px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: #4527a0;
+    border: 1px solid var(--pastel-lavender-dark);
+  }
+
+  .question-category {
+    display: inline-block;
+    background: var(--pastel-peach);
+    color: #e65100;
+    padding: 4px 12px;
+    border-radius: 99px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .question-text {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+    line-height: 1.5;
+  }
+
+  .arabic-box {
+    background: #fafafa;
+    border: 2px dashed var(--pastel-sage-dark);
+    border-radius: 16px;
+    padding: 18px;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .arabic-text {
+    font-family: 'Traditional Arabic', 'Amiri', 'Scheherazade', serif;
+    font-size: 2.3rem;
+    color: #1b5e20;
+    direction: rtl;
+    line-height: 1.8;
+  }
+
+  .arabic-translit {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-top: 6px;
+    font-style: italic;
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  @media (max-width: 520px) {
+    .options-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .option-btn {
+    background: #ffffff;
+    border: 2px solid var(--pastel-sage-dark);
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-main);
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    background: var(--pastel-sage);
+    transform: translateY(-1px);
+  }
+
+  .option-btn:disabled {
+    cursor: default;
+  }
+
+  .option-btn.correct {
+    background: var(--correct-bg);
+    border-color: var(--correct-border);
+    color: var(--correct-text);
+  }
+
+  .option-btn.wrong {
+    background: var(--wrong-bg);
+    border-color: var(--wrong-border);
+    color: var(--wrong-text);
+  }
+
+  /* Kotak Pembahasan + Syahid Matan Tuhfatul Athfal */
+  .explanation-box {
+    display: none;
+    background: var(--pastel-pink);
+    border: 2px solid var(--pastel-pink-dark);
+    border-radius: 18px;
+    padding: 18px;
+    margin-top: 10px;
+    margin-bottom: 18px;
+    animation: fadeIn 0.3s ease;
+  }
+
+  .explanation-box.show {
+    display: block;
+  }
+
+  .exp-header {
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .exp-header.is-correct { color: var(--correct-text); }
+  .exp-header.is-wrong { color: var(--wrong-text); }
+
+  .exp-detail {
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: #263238;
+    margin-bottom: 14px;
+  }
+
+  .syahid-card {
+    background: #ffffff;
+    border-left: 4px solid #388e3c;
+    border-radius: 12px;
+    padding: 12px 14px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  }
+
+  .syahid-title {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #2e7d32;
+    margin-bottom: 6px;
+  }
+
+  .syahid-arabic {
+    font-family: 'Traditional Arabic', 'Amiri', serif;
+    font-size: 1.55rem;
+    direction: rtl;
+    text-align: right;
+    color: #1b5e20;
+    line-height: 1.7;
+    margin-bottom: 6px;
+  }
+
+  .syahid-meaning {
+    font-size: 0.88rem;
+    color: #455a64;
+    font-style: italic;
+    line-height: 1.45;
+  }
+
+  .next-wrap {
+    text-align: right;
+  }
+
+  .result-box {
+    text-align: center;
+  }
+
+  .score-circle {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--pastel-sage), var(--pastel-peach));
+    border: 4px solid var(--pastel-sage-dark);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+  }
+
+  .score-num {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #1b5e20;
+  }
+
+  .score-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #2e7d32;
+  }
+
+  .ringkasan-matan {
+    text-align: left;
+    background: var(--pastel-sage);
+    border-radius: 16px;
+    padding: 16px;
+    margin: 20px 0;
+  }
+
+  .ringkasan-matan h3 {
+    font-size: 1rem;
+    color: #1b5e20;
+    margin-bottom: 8px;
+  }
+
+  .ringkasan-matan ul {
+    padding-left: 20px;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: #37474f;
+  }
+
+  footer {
+    width: 100%;
+    text-align: center;
+    padding: 16px;
+    background: var(--pastel-sage);
+    border-top: 2px solid var(--pastel-sage-dark);
+    color: #1b5e20;
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Pembagian Hukum Mad</h1>
+  <p>Media Belajar Interaktif Tajwid Berdasarkan Matan Tuhfatul Athfal</p>
+</header>
+
+<main>
+  <div class="card">
+    <div class="ornament-top">
+      <span class="geo-pill sage"></span>
+      <span class="geo-pill pink"></span>
+      <span class="geo-pill peach"></span>
+      <span class="geo-pill lav"></span>
+    </div>
+
+    <!-- Layar Mulai -->
+    <div id="start-screen" class="screen active intro-box">
+      <h2>Ahlan wa Sahlan!</h2>
+      <p>Uji pemahamanmu tentang <strong>Pembagian Hukum Mad (Mad Asli & Mad Far'i)</strong> serta hukum-hukum mad dalam bacaan Al-Qur'an. Setiap selesai memilih jawaban, kamu akan melihat kotak pembahasan lengkap dengan syahid bait matan <em>Tuhfatul Athfal</em>.</p>
+
+      <div class="mode-selector">
+        <button class="mode-btn selected" onclick="selectCount(5, this)">5 Soal Latihan</button>
+        <button class="mode-btn" onclick="selectCount(10, this)">10 Soal Latihan</button>
+        <button class="mode-btn" onclick="selectCount(15, this)">15 Soal Lengkap</button>
+      </div>
+
+      <button class="btn-primary" onclick="startGame()">Mulai Belajar</button>
+    </div>
+
+    <!-- Layar Kuis -->
+    <div id="quiz-screen" class="screen">
+      <div class="status-bar">
+        <span id="progress-text">Soal 1 / 5</span>
+        <span id="score-text">Skor: 0</span>
+      </div>
+
+      <span id="q-category" class="question-category">Hukum Mad</span>
+      <div id="q-prompt" class="question-text">Perhatikan lafaz berikut ini:</div>
+
+      <div id="arabic-container" class="arabic-box">
+        <div id="q-arabic" class="arabic-text">نُوحِيهَا</div>
+        <div id="q-translit" class="arabic-translit">Terkumpul 3 huruf mad dalam satu kata</div>
+      </div>
+
+      <div id="options-container" class="options-grid"></div>
+
+      <!-- Kotak Pembahasan -->
+      <div id="explanation-box" class="explanation-box">
+        <div id="exp-header" class="exp-header">Pembahasan</div>
+        <div id="exp-detail" class="exp-detail"></div>
+        <div class="syahid-card">
+          <div class="syahid-title">Syahid Matan Tuhfatul Athfal</div>
+          <div id="syahid-arabic" class="syahid-arabic"></div>
+          <div id="syahid-meaning" class="syahid-meaning"></div>
+        </div>
+      </div>
+
+      <div class="next-wrap">
+        <button id="next-btn" class="btn-primary" style="display:none;" onclick="nextQuestion()">Soal Berikutnya</button>
+      </div>
+    </div>
+
+    <!-- Layar Hasil -->
+    <div id="result-screen" class="screen result-box">
+      <h2>Alhamdulillah, Selesai!</h2>
+      <p style="margin-bottom:16px; color:var(--text-muted);">Berikut hasil latihanmu pada materi Pembagian Hukum Mad:</p>
+
+      <div class="score-circle">
+        <span id="final-score" class="score-num">100</span>
+        <span class="score-label">NILAI AKHIR</span>
+      </div>
+
+      <p id="result-feedback" style="font-weight:600; font-size:1.05rem; margin-bottom:12px;"></p>
+
+      <div class="ringkasan-matan">
+        <h3>Ringkasan Pembagian Hukum Mad:</h3>
+        <ul>
+          <li><strong>Mad Asli (Thabi'i):</strong> Mad yang tidak tergantung pada sebab hamzah atau sukun, panjangnya 2 harakat (huruf mad: ا و ي yang terkumpul pada نُوحِيهَا).</li>
+          <li><strong>Mad Wajib Muttashil:</strong> Huruf mad bertemu hamzah dalam satu kata (panjang 4 atau 5 harakat).</li>
+          <li><strong>Mad Jaiz Munfashil:</strong> Huruf mad di akhir kata bertemu hamzah di awal kata berikutnya (panjang 4 atau 5 harakat jalur Syathibiyyah).</li>
+          <li><strong>Mad 'Aridh Lissukun & Mad Badal:</strong> Mad bertemu huruf yang disukunkan karena waqaf (2, 4, atau 6 harakat), dan hamzah mendahului huruf mad (2 harakat).</li>
+          <li><strong>Mad Lazim (6 harakat):</strong> Mad bertemu sukun asli baik dalam kata (Kalimi) maupun huruf pembuka surah (Harfi), terbagi menjadi Mutsaqqal dan Mukhaffaf.</li>
+        </ul>
+      </div>
+
+      <button class="btn-primary" onclick="resetGame()">Main Lagi</button>
+    </div>
+  </div>
+</main>
+
+<footer>
+  By Tahsin Ummahat Bunyu
+</footer>
+
+<script>
+  const syahidData = {
+    mad_asli: {
+      arabic: "وَالْمَدُّ أَصْلِيٌّ وَفَرْعِيٌّ لَهُ ۞ وَسَمِّ أَوَّلًا طَبِيعِيًّا وَهُو\nمَا لَا تَوَقُّفٌ لَهُ عَلَى سَبَبْ ۞ وَلَا بِدُونِهِ الْحُرُوفُ تُجْتَلَبْ",
+      meaning: "“Dan Mad itu terbagi menjadi Mad Asli dan Mad Far'i; namakanlah bagian pertama dengan Mad Thabi'i, yaitu mad yang tidak bergantung pada sebab (hamzah atau sukun) dan tidak pula huruf dapat berdiri tanpanya.”"
+    },
+    huruf_mad: {
+      arabic: "حُرُوفُهُ ثَلَاثَةٌ فَعِيهَا ۞ مِنْ لَفْظِ وَايٍ وَهْيَ فِي نُوحِيهَا\nوَالْكَسْرُ قَبْلَ الْيَا وَقَبْلَ الْوَاوِ ضَمْ ۞ شَرْطٌ وَفَتْحٌ قَبْلَ أَلْفٍ يُلْتَزَمْ",
+      meaning: "“Huruf-huruf mad ada tiga, hafalkanlah pada lafaz 'Waayin' (و ا ي) dan ketiganya terkumpul pada kata 'Nuhiiha' (نُوحِيهَا). Syaratnya: kasrah sebelum Ya' sukun, dhammah sebelum Wawu sukun, dan fathah sebelum Alif.”"
+    },
+    huruf_lin: {
+      arabic: "وَاللِّينُ مِنْهَا الْيَا وَوَاوٌ سَكَنَا ۞ إِنِ انْفِتَاحٌ قَبْلَ كُلٍّ أُعْلِنَا",
+      meaning: "“Dan huruf Lin di antaranya adalah Ya' sukun (يْ) dan Wawu sukun (وْ) apabila huruf sebelum masing-masing keduanya berharakat fathah.”"
+    },
+    mad_fari: {
+      arabic: "وَالْآخَرُ الْفَرْعِيُّ مَوْقُوفٌ عَلَى ۞ سَبَبْ كَهَمْزٍ أَوْ سُكُونٍ مُسْجَلَا",
+      meaning: "“Dan bagian lainnya adalah Mad Far'i (cabang) yang bergantung pada suatu sebab, seperti adanya huruf Hamzah atau Sukun secara mutlak.”"
+    },
+    mad_wajib: {
+      arabic: "فَوَاجِبٌ إِنْ جَاءَ هَمْزٌ بَعْدَ مَدْ ۞ فِي كِلْمَةٍ وَذَا بِمُتَّصِلٍ يُعَدْ",
+      meaning: "“Maka hukumnya Wajib (Mad Wajib) jika datang huruf Hamzah setelah huruf Mad dalam satu kata, dan ini terhitung sebagai Mad Muttashil.”"
+    },
+    mad_jaiz: {
+      arabic: "وَجَائِزٌ مَدٌّ وَقَصْرٌ إِنْ فُصِلْ ۞ كُلٌّ بِكِلْمَةٍ وَهَذَا الْمُنْفَصِلْ",
+      meaning: "“Dan hukumnya Jaiz (boleh dipanjangkan atau dipendekkan menurut perbedaan riwayat) jika masing-masing terpisah dalam dua kata (huruf mad di akhir kata, hamzah di awal kata berikutnya), dan inilah Mad Munfashil.”"
+    },
+    aridh_badal: {
+      arabic: "وَمِثْلُ ذَا إِنْ عَرَضَ السُّكُونُ ۞ وَقْفًا كَتَعْلَمُونَ نَسْتَعِينُ\nأَوْ قُدِّمَ الْهَمْزُ عَلَى الْمَدِّ وَذَا ۞ بَدَلْ كَآمَنُوا وَإِيمَانًا خُذَا",
+      meaning: "“Dan semisal hukum Jaiz ini jika sukun datang secara tiba-tiba karena waqaf seperti 'Ta'lamuun' dan 'Nasta'iin' (Mad 'Aridh Lissukun). Atau jika Hamzah didahulukan atas huruf mad, maka ini disebut Mad Badal seperti 'Aamanuu' dan 'Iimaanan'.”"
+    },
+    mad_lazim_sukun: {
+      arabic: "وَلَازِمٌ إِنِ السُّكُونُ أُصِّلَا ۞ وَصْلًا وَوَقْفًا بَعْدَ مَدٍّ طُوِّلَا",
+      meaning: "“Dan hukumnya Lazim (wajib dibaca panjang 6 harakat) apabila sukunnya adalah sukun asli yang tetap ada baik saat washal maupun waqaf setelah huruf mad.”"
+    },
+    aqsam_lazim: {
+      arabic: "أَقْسَامُ لَازِمٍ لَدَيْهِمْ أَرْبَعَهْ ۞ وَتِلْكَ كِلْمِيٌّ وَحَرْفِيٌّ مَعَهْ\nكِلَاهُمَا مُخَفَّفٌ مُثَقَّلُ ۞ فَهَذِهِ أَرْبَعَةٌ تُفَصَّلُ",
+      meaning: "“Pembagian Mad Lazim menurut para ulama ada empat: yaitu Kalimi (pada kata) dan Harfi (pada huruf pembuka surah), dan masing-masing terbagi menjadi Mukhaffaf (ringan/tidak bertasydid) dan Mutsaqqal (berat/bertasydid).”"
+    }
+  };
+
+  const questionBank = [
+    {
+      category: "Konsep Dasar Mad",
+      prompt: "Dalam lafaz Al-Qur'an berikut terkumpul ketiga huruf mad beserta syarat harakatnya sekaligus:",
+      arabic: "نُوحِيهَا",
+      translit: "Wawu sukun setelah dhammah, Ya' sukun setelah kasrah, Alif setelah fathah",
+      options: ["Mad Asli (Thabi'i)", "Mad Wajib Muttashil", "Mad Lazim Kalimi", "Mad 'Aridh Lissukun"],
+      answer: "Mad Asli (Thabi'i)",
+      explanation: "Lafaz نُوحِيهَا (Nuuhiihaa) disebutkan langsung oleh Imam Sulaiman Al-Jamzuri sebagai contoh terkumpulnya tiga huruf mad asli dengan syarat harakatnya.",
+      syahid: "huruf_mad"
+    },
+    {
+      category: "Hukum Mad Far'i",
+      prompt: "Apa hukum mad ketika huruf mad bertemu Hamzah dalam satu kata seperti lafaz berikut?",
+      arabic: "جَاءَ — السَّمَاءِ",
+      translit: "Alif mad bertemu Hamzah dalam satu kata",
+      options: ["Mad Wajib Muttashil", "Mad Jaiz Munfashil", "Mad Badal", "Mad 'Aridh Lissukun"],
+      answer: "Mad Wajib Muttashil",
+      explanation: "Huruf mad (Alif) bertemu Hamzah dalam satu kata disebut Mad Wajib Muttashil dan wajib dibaca panjang 4 atau 5 harakat.",
+      syahid: "mad_wajib"
+    },
+    {
+      category: "Hukum Mad Far'i",
+      prompt: "Perhatikan pertemuan huruf mad di akhir kata pertama dengan Hamzah di awal kata kedua berikut:",
+      arabic: "إِنَّا أَعْطَيْنَاكَ",
+      translit: "Alif mad di akhir إِنَّا bertemu Hamzah pada أَعْطَيْنَاكَ",
+      options: ["Mad Jaiz Munfashil", "Mad Wajib Muttashil", "Mad Lazim Kalimi Mutsaqqal", "Mad Lin"],
+      answer: "Mad Jaiz Munfashil",
+      explanation: "Karena huruf mad dan Hamzah terpisah pada dua kata yang berbeda, hukum bacaannya adalah Mad Jaiz Munfashil (dibaca 4 atau 5 harakat menurut jalur Syathibiyyah).",
+      syahid: "mad_jaiz"
+    },
+    {
+      category: "Hukum Mad Far'i",
+      prompt: "Ketika berhenti (waqaf) pada akhir ayat berikut, hukum mad yang terjadi adalah...",
+      arabic: "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",
+      translit: "Waqaf pada kata نَسْتَعِينُ (huruf Nun disukunkan)",
+      options: ["Mad 'Aridh Lissukun", "Mad Lazim Kalimi Mukhaffaf", "Mad Wajib Muttashil", "Mad Badal"],
+      answer: "Mad 'Aridh Lissukun",
+      explanation: "Huruf mad (Ya' sukun) bertemu huruf hidup (Nun) yang disukunkan karena berhenti (waqaf). Hukumnya Mad 'Aridh Lissukun (boleh dibaca 2, 4, atau 6 harakat).",
+      syahid: "aridh_badal"
+    },
+    {
+      category: "Hukum Mad Far'i",
+      prompt: "Apa nama hukum mad apabila huruf Hamzah mendahului huruf mad seperti pada lafaz berikut?",
+      arabic: "آمَنُوا — إِيمَانًا — أُوتُوا",
+      translit: "Hamzah berharakat bertemu huruf mad (panjang 2 harakat)",
+      options: ["Mad Badal", "Mad Jaiz Munfashil", "Mad Lin", "Mad Lazim Harfi"],
+      answer: "Mad Badal",
+      explanation: "Apabila posisi Hamzah berada sebelum huruf mad, maka disebut Mad Badal dan dibaca panjang 2 harakat (sama seperti Mad Thabi'i).",
+      syahid: "aridh_badal"
+    },
+    {
+      category: "Hukum Mad Lazim",
+      prompt: "Tentukan hukum mad pada lafaz berikut di mana huruf mad bertemu huruf bertasydid dalam satu kata:",
+      arabic: "وَلَا الضَّالِّينَ",
+      translit: "Alif mad bertemu Lam bertasydid (لِّ) — dibaca 6 harakat",
+      options: ["Mad Lazim Kalimi Mutsaqqal", "Mad Lazim Kalimi Mukhaffaf", "Mad Wajib Muttashil", "Mad 'Aridh Lissukun"],
+      answer: "Mad Lazim Kalimi Mutsaqqal",
+      explanation: "Huruf mad bertemu sukun asli yang di-idgham-kan (bertasydid) dalam satu kata disebut Mad Lazim Kalimi Mutsaqqal dan wajib dibaca 6 harakat.",
+      syahid: "aqsam_lazim"
+    },
+    {
+      category: "Hukum Mad Lazim",
+      prompt: "Lafaz berikut merupakan satu-satunya contoh dalam Al-Qur'an untuk hukum...",
+      arabic: "آلْآنَ",
+      translit: "Alif mad bertemu Lam sukun asli tanpa tasydid (QS. Yunus: 51 & 91)",
+      options: ["Mad Lazim Kalimi Mukhaffaf", "Mad Lazim Kalimi Mutsaqqal", "Mad Badal", "Mad Jaiz Munfashil"],
+      answer: "Mad Lazim Kalimi Mukhaffaf",
+      explanation: "Huruf mad bertemu sukun asli yang tidak di-idgham-kan (ringan/tanpa tasydid) dalam satu kata disebut Mad Lazim Kalimi Mukhaffaf, dibaca 6 harakat.",
+      syahid: "aqsam_lazim"
+    },
+    {
+      category: "Huruf Lin",
+      prompt: "Wawu sukun dan Ya' sukun yang didahului huruf berharakat fathah seperti lafaz berikut disebut...",
+      arabic: "خَوْفٍ — بَيْتٍ",
+      translit: "Wawu sukun (وْ) dan Ya' sukun (يْ) setelah fathah",
+      options: ["Huruf Lin (Mad Lin jika waqaf)", "Mad Asli (Thabi'i)", "Mad Badal", "Mad Lazim Harfi"],
+      answer: "Huruf Lin (Mad Lin jika waqaf)",
+      explanation: "Apabila Wawu sukun atau Ya' sukun jatuh setelah huruf berharakat fathah, keduanya dinamakan Huruf Lin (lunak/lembut).",
+      syahid: "huruf_lin"
+    },
+    {
+      category: "Hukum Mad Lazim",
+      prompt: "Perhatikan huruf pembuka surah (Fawatihus Suwar) berikut ini. Hukum bacaan pada huruf Lam (ل) dan Mim (م) adalah...",
+      arabic: "الم",
+      translit: "Alif - Laaam - Miiim (huruf Lam melebur ke Mim)",
+      options: ["Mad Lazim Harfi Mutsaqqal", "Mad Lazim Kalimi Mutsaqqal", "Mad Jaiz Munfashil", "Mad Thabi'i Harfi"],
+      answer: "Mad Lazim Harfi Mutsaqqal",
+      explanation: "Pada huruf pembuka surah الم, huruf Lam (لَامْ) bertemu Mim (مِيمْ) sehingga di-idgham-kan (bertasydid). Maka Lam dibaca 6 harakat dengan hukum Mad Lazim Harfi Mutsaqqal.",
+      syahid: "aqsam_lazim"
+    },
+    {
+      category: "Hukum Mad Lazim",
+      prompt: "Bagaimana hukum mad pada huruf pembuka surah berikut yang tidak di-idgham-kan ke huruf setelahnya?",
+      arabic: "ق ۞ ن ۞ ص",
+      translit: "Qaaf - Nuun - Shaad (dibaca 6 harakat tanpa idgham)",
+      options: ["Mad Lazim Harfi Mukhaffaf", "Mad Lazim Harfi Mutsaqqal", "Mad Wajib Muttashil", "Mad 'Aridh Lissukun"],
+      answer: "Mad Lazim Harfi Mukhaffaf",
+      explanation: "Huruf-huruf hijaiyah pembuka surah yang ejaannya 3 huruf dengan huruf tengah berupa mad dan huruf ketiganya sukun tanpa idgham disebut Mad Lazim Harfi Mukhaffaf (6 harakat).",
+      syahid: "aqsam_lazim"
+    },
+    {
+      category: "Sebab Mad Far'i",
+      prompt: "Menurut matan Tuhfatul Athfal, dua penyebab utama terjadinya Mad Far'i adalah...",
+      arabic: "كَهَمْزٍ أَوْ سُكُونٍ مُسْجَلَا",
+      translit: "Dua faktor yang memanjangkan mad melebihi mad asli",
+      options: ["Hamzah atau Sukun", "Tasydid atau Tanwin", "Qalqalah atau Ghunnah", "Waqaf atau Washal"],
+      answer: "Hamzah atau Sukun",
+      explanation: "Mad Far'i (cabang) terjadi apabila huruf mad bertemu dengan salah satu dari dua sebab, yaitu huruf Hamzah atau Sukun.",
+      syahid: "mad_fari"
+    },
+    {
+      category: "Konsep Dasar Mad",
+      prompt: "Apa yang dimaksud dengan Mad Asli (Mad Thabi'i) menurut matan Tuhfatul Athfal?",
+      arabic: "مَا لَا تَوَقُّفٌ لَهُ عَلَى سَبَبْ",
+      translit: "Definisi Mad Thabi'i dalam matan",
+      options: ["Mad yang tidak bergantung pada sebab Hamzah atau Sukun", "Mad yang terjadi karena bertemu Hamzah", "Mad yang wajib dibaca 6 harakat", "Mad yang khusus dibaca saat waqaf"],
+      answer: "Mad yang tidak bergantung pada sebab Hamzah atau Sukun",
+      explanation: "Mad Asli adalah mad yang keaslian panjangnya (2 harakat) tidak membutuhkan sebab Hamzah maupun Sukun.",
+      syahid: "mad_asli"
+    },
+    {
+      category: "Hukum Mad Far'i",
+      prompt: "Tentukan hukum mad pada lafaz berikut ini:",
+      arabic: "أُولَٰئِكَ هُمُ الْمُفْلِحُونَ",
+      translit: "Alif mad bertemu Hamzah dalam satu kata (أُولَٰئِكَ)",
+      options: ["Mad Wajib Muttashil", "Mad Jaiz Munfashil", "Mad Badal", "Mad Lazim Kalimi"],
+      answer: "Mad Wajib Muttashil",
+      explanation: "Pada lafaz أُولَٰئِكَ terdapat Alif mad yang bertemu Hamzah dalam satu kata. Hukumnya Mad Wajib Muttashil (4 atau 5 harakat).",
+      syahid: "mad_wajib"
+    },
+    {
+      category: "Hukum Mad Far'i",
+      prompt: "Perhatikan lafaz berikut ini. Hukum mad pada pertemuan dua kata tersebut adalah...",
+      arabic: "يَا أَيُّهَا النَّاسُ",
+      translit: "Ya' nida' (يَا) bertemu Hamzah pada أَيُّهَا",
+      options: ["Mad Jaiz Munfashil", "Mad Wajib Muttashil", "Mad 'Aridh Lissukun", "Mad Lazim Harfi"],
+      answer: "Mad Jaiz Munfashil",
+      explanation: "Secara hukum tajwid, يَا أَيُّهَا terdiri dari dua kata (يَا dan أَيُّهَا) sehingga pertemuan huruf mad dan Hamzah dihukumi Mad Jaiz Munfashil.",
+      syahid: "mad_jaiz"
+    },
+    {
+      category: "Hukum Mad Lazim",
+      prompt: "Apa ciri utama Mad Lazim yang membedakannya dari Mad 'Aridh Lissukun?",
+      arabic: "إِنِ السُّكُونُ أُصِّلَا ۞ وَصْلًا وَوَقْفًا",
+      translit: "Keadaan sukun pada Mad Lazim",
+      options: ["Sukunnya asli dan tetap ada baik saat washal maupun waqaf", "Sukunnya muncul hanya ketika waqaf saja", "Panjangnya boleh dibaca 2 harakat", "Terjadi karena bertemu huruf Hamzah"],
+      answer: "Sukunnya asli dan tetap ada baik saat washal maupun waqaf",
+      explanation: "Pada Mad Lazim, sukun setelah huruf mad bersifat tetap (asli) baik bacaan disambung (washal) maupun berhenti (waqaf), sehingga wajib dibaca 6 harakat.",
+      syahid: "mad_lazim_sukun"
+    }
+  ];
+
+  let totalQuestions = 5;
+  let currentQuestions = [];
+  let currentIndex = 0;
+  let score = 0;
+
+  function selectCount(count, btn) {
+    totalQuestions = count;
+    document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+  }
+
+  function shuffle(array) {
+    const arr = [...array];
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
+  function switchScreen(screenId) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(screenId).classList.add('active');
+  }
+
+  function startGame() {
+    currentQuestions = shuffle(questionBank).slice(0, totalQuestions);
+    currentIndex = 0;
+    score = 0;
+    switchScreen('quiz-screen');
+    renderQuestion();
+  }
+
+  function renderQuestion() {
+    const q = currentQuestions[currentIndex];
+    document.getElementById('progress-text').textContent = `Soal ${currentIndex + 1} / ${totalQuestions}`;
+    document.getElementById('score-text').textContent = `Skor: ${score}`;
+    document.getElementById('q-category').textContent = q.category;
+    document.getElementById('q-prompt').textContent = q.prompt;
+    document.getElementById('q-arabic').textContent = q.arabic;
+    document.getElementById('q-translit').textContent = q.translit;
+
+    const expBox = document.getElementById('explanation-box');
+    expBox.classList.remove('show');
+    document.getElementById('next-btn').style.display = 'none';
+
+    const optionsContainer = document.getElementById('options-container');
+    optionsContainer.innerHTML = '';
+
+    const shuffledOptions = shuffle(q.options);
+    shuffledOptions.forEach(opt => {
+      const btn = document.createElement('button');
+      btn.className = 'option-btn';
+      btn.textContent = opt;
+      btn.onclick = () => checkAnswer(opt, btn);
+      optionsContainer.appendChild(btn);
+    });
+  }
+
+  function checkAnswer(selected, clickedBtn) {
+    const q = currentQuestions[currentIndex];
+    const isCorrect = selected === q.answer;
+    const allBtns = document.querySelectorAll('.option-btn');
+
+    allBtns.forEach(btn => {
+      btn.disabled = true;
+      if (btn.textContent === q.answer) {
+        btn.classList.add('correct');
+      }
+    });
+
+    const expHeader = document.getElementById('exp-header');
+    if (isCorrect) {
+      score++;
+      document.getElementById('score-text').textContent = `Skor: ${score}`;
+      expHeader.textContent = "MasyaAllah, Jawaban Benar!";
+      expHeader.className = "exp-header is-correct";
+    } else {
+      clickedBtn.classList.add('wrong');
+      expHeader.textContent = `Kurang Tepat — Jawaban Benar: ${q.answer}`;
+      expHeader.className = "exp-header is-wrong";
+    }
+
+    document.getElementById('exp-detail').textContent = q.explanation;
+
+    const syahid = syahidData[q.syahid];
+    document.getElementById('syahid-arabic').innerHTML = syahid.arabic.replace(/\n/g, '<br>');
+    document.getElementById('syahid-meaning').textContent = syahid.meaning;
+
+    document.getElementById('explanation-box').classList.add('show');
+
+    const nextBtn = document.getElementById('next-btn');
+    nextBtn.textContent = currentIndex < totalQuestions - 1 ? "Soal Berikutnya" : "Lihat Hasil Akhir";
+    nextBtn.style.display = 'inline-block';
+  }
+
+  function nextQuestion() {
+    currentIndex++;
+    if (currentIndex < totalQuestions) {
+      renderQuestion();
+    } else {
+      showResult();
+    }
+  }
+
+  function showResult() {
+    switchScreen('result-screen');
+    const finalPercent = Math.round((score / totalQuestions) * 100);
+    document.getElementById('final-score').textContent = finalPercent;
+
+    let feedback = "";
+    if (finalPercent === 100) {
+      feedback = "Mumtaz! Pemahamanmu tentang Pembagian Hukum Mad sangat luar biasa.";
+    } else if (finalPercent >= 70) {
+      feedback = "Jayyid Jiddan! Terus muroja'ah bait matan Tuhfatul Athfal agar semakin mantap.";
+    } else {
+      feedback = "Tetap semangat belajar! Ulangi latihan dan perhatikan syahid matannya.";
+    }
+    document.getElementById('result-feedback').textContent = `${feedback} (${score} benar dari ${totalQuestions} soal)`;
+  }
+
+  function resetGame() {
+    switchScreen('start-screen');
+  }
+</script>
+
+</body>
+</html>

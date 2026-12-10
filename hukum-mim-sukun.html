@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hukum Mim Sukun - Tahsin Ummahat Bunyu</title>
+<style>
+  :root {
+    --bg-main: #f6fbf9;
+    --bg-card: #ffffff;
+    --pastel-mint: #e0f2f1;
+    --pastel-mint-dark: #80cbc4;
+    --pastel-peach: #fff3e0;
+    --pastel-peach-dark: #ffcc80;
+    --pastel-lavender: #ede7f6;
+    --pastel-lavender-dark: #b39ddb;
+    --pastel-pink: #fce4ec;
+    --pastel-pink-dark: #f48fb1;
+    --text-main: #37474f;
+    --text-muted: #607d8b;
+    --correct-bg: #e8f5e9;
+    --correct-border: #66bb6a;
+    --correct-text: #2e7d32;
+    --wrong-bg: #ffebee;
+    --wrong-border: #ef5350;
+    --wrong-text: #c62828;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-main);
+    background-image: radial-gradient(#b2dfdb 1px, transparent 1px), radial-gradient(#ffe0b2 1px, var(--bg-main) 1px);
+    background-size: 40px 40px;
+    background-position: 0 0, 20px 20px;
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  header {
+    width: 100%;
+    background: linear-gradient(135deg, var(--pastel-mint), var(--pastel-peach));
+    padding: 20px 16px;
+    text-align: center;
+    border-bottom: 3px solid var(--pastel-mint-dark);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  }
+
+  header h1 {
+    font-size: 1.75rem;
+    color: #004d40;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+  }
+
+  header p {
+    font-size: 0.95rem;
+    color: #00695c;
+    font-weight: 500;
+  }
+
+  main {
+    width: 100%;
+    max-width: 720px;
+    padding: 24px 16px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .card {
+    background: var(--bg-card);
+    border-radius: 24px;
+    padding: 28px 24px;
+    box-shadow: 0 8px 24px rgba(128, 203, 196, 0.22);
+    border: 2px solid var(--pastel-mint);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Ornamen geometris non-makhluk bernyawa */
+  .ornament-top {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .shape {
+    width: 11px;
+    height: 11px;
+    border-radius: 3px;
+    transform: rotate(45deg);
+  }
+
+  .shape.mint { background-color: var(--pastel-mint-dark); }
+  .shape.peach { background-color: var(--pastel-peach-dark); }
+  .shape.lav { background-color: var(--pastel-lavender-dark); }
+  .shape.pink { background-color: var(--pastel-pink-dark); }
+
+  .screen {
+    display: none;
+  }
+
+  .screen.active {
+    display: block;
+    animation: fadeIn 0.35s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .intro-box {
+    text-align: center;
+  }
+
+  .intro-box h2 {
+    font-size: 1.4rem;
+    color: #004d40;
+    margin-bottom: 12px;
+  }
+
+  .intro-box p {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+  }
+
+  .mode-selector {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .mode-btn {
+    background: var(--pastel-peach);
+    border: 2px solid var(--pastel-peach-dark);
+    color: #e65100;
+    padding: 10px 16px;
+    border-radius: 14px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .mode-btn.selected, .mode-btn:hover {
+    background: var(--pastel-peach-dark);
+    color: #ffffff;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #4db6ac, #81c784);
+    color: #ffffff;
+    border: none;
+    padding: 14px 32px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    border-radius: 16px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(77, 182, 172, 0.35);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(77, 182, 172, 0.45);
+  }
+
+  .status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--pastel-lavender);
+    padding: 10px 16px;
+    border-radius: 14px;
+    margin-bottom: 20px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: #4527a0;
+    border: 1px solid var(--pastel-lavender-dark);
+  }
+
+  .question-category {
+    display: inline-block;
+    background: var(--pastel-pink);
+    color: #880e4f;
+    padding: 4px 12px;
+    border-radius: 99px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .question-text {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+    line-height: 1.5;
+  }
+
+  .arabic-box {
+    background: #fafafa;
+    border: 2px dashed var(--pastel-peach-dark);
+    border-radius: 16px;
+    padding: 18px;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .arabic-text {
+    font-family: 'Traditional Arabic', 'Amiri', 'Scheherazade', serif;
+    font-size: 2.3rem;
+    color: #004d40;
+    direction: rtl;
+    line-height: 1.8;
+  }
+
+  .arabic-translit {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-top: 6px;
+    font-style: italic;
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  @media (max-width: 520px) {
+    .options-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .option-btn {
+    background: #ffffff;
+    border: 2px solid var(--pastel-mint-dark);
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-main);
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    background: var(--pastel-mint);
+    transform: translateY(-1px);
+  }
+
+  .option-btn:disabled {
+    cursor: default;
+  }
+
+  .option-btn.correct {
+    background: var(--correct-bg);
+    border-color: var(--correct-border);
+    color: var(--correct-text);
+  }
+
+  .option-btn.wrong {
+    background: var(--wrong-bg);
+    border-color: var(--wrong-border);
+    color: var(--wrong-text);
+  }
+
+  /* Kotak Pembahasan + Syahid Matan Tuhfatul Athfal */
+  .explanation-box {
+    display: none;
+    background: var(--pastel-peach);
+    border: 2px solid var(--pastel-peach-dark);
+    border-radius: 18px;
+    padding: 18px;
+    margin-top: 10px;
+    margin-bottom: 18px;
+    animation: fadeIn 0.3s ease;
+  }
+
+  .explanation-box.show {
+    display: block;
+  }
+
+  .exp-header {
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .exp-header.is-correct { color: var(--correct-text); }
+  .exp-header.is-wrong { color: var(--wrong-text); }
+
+  .exp-detail {
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: #263238;
+    margin-bottom: 14px;
+  }
+
+  .syahid-card {
+    background: #ffffff;
+    border-left: 4px solid #00897b;
+    border-radius: 12px;
+    padding: 12px 14px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  }
+
+  .syahid-title {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #00695c;
+    margin-bottom: 6px;
+  }
+
+  .syahid-arabic {
+    font-family: 'Traditional Arabic', 'Amiri', serif;
+    font-size: 1.55rem;
+    direction: rtl;
+    text-align: right;
+    color: #004d40;
+    line-height: 1.7;
+    margin-bottom: 6px;
+  }
+
+  .syahid-meaning {
+    font-size: 0.88rem;
+    color: #455a64;
+    font-style: italic;
+    line-height: 1.45;
+  }
+
+  .next-wrap {
+    text-align: right;
+  }
+
+  .result-box {
+    text-align: center;
+  }
+
+  .score-circle {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--pastel-mint), var(--pastel-lavender));
+    border: 4px solid var(--pastel-mint-dark);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+  }
+
+  .score-num {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #004d40;
+  }
+
+  .score-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #00695c;
+  }
+
+  .ringkasan-matan {
+    text-align: left;
+    background: var(--pastel-mint);
+    border-radius: 16px;
+    padding: 16px;
+    margin: 20px 0;
+  }
+
+  .ringkasan-matan h3 {
+    font-size: 1rem;
+    color: #004d40;
+    margin-bottom: 8px;
+  }
+
+  .ringkasan-matan ul {
+    padding-left: 20px;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: #37474f;
+  }
+
+  footer {
+    width: 100%;
+    text-align: center;
+    padding: 16px;
+    background: var(--pastel-mint);
+    border-top: 2px solid var(--pastel-mint-dark);
+    color: #004d40;
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Hukum Mim Sukun</h1>
+  <p>Media Belajar Interaktif Tajwid Berdasarkan Matan Tuhfatul Athfal</p>
+</header>
+
+<main>
+  <div class="card">
+    <div class="ornament-top">
+      <span class="shape mint"></span>
+      <span class="shape peach"></span>
+      <span class="shape lav"></span>
+      <span class="shape pink"></span>
+    </div>
+
+    <!-- Layar Mulai -->
+    <div id="start-screen" class="screen active intro-box">
+      <h2>Ahlan wa Sahlan!</h2>
+      <p>Uji pemahamanmu tentang 3 hukum bacaan <strong>Mim Sukun (مْ)</strong> beserta catatan pentingnya. Setiap selesai memilih jawaban, kamu akan melihat kotak pembahasan lengkap dengan syahid bait matan <em>Tuhfatul Athfal</em>.</p>
+
+      <div class="mode-selector">
+        <button class="mode-btn selected" onclick="selectCount(5, this)">5 Soal Latihan</button>
+        <button class="mode-btn" onclick="selectCount(10, this)">10 Soal Latihan</button>
+        <button class="mode-btn" onclick="selectCount(12, this)">12 Soal Lengkap</button>
+      </div>
+
+      <button class="btn-primary" onclick="startGame()">Mulai Belajar</button>
+    </div>
+
+    <!-- Layar Kuis -->
+    <div id="quiz-screen" class="screen">
+      <div class="status-bar">
+        <span id="progress-text">Soal 1 / 5</span>
+        <span id="score-text">Skor: 0</span>
+      </div>
+
+      <span id="q-category" class="question-category">Tebak Hukum Bacaan</span>
+      <div id="q-prompt" class="question-text">Perhatikan lafaz berikut ini:</div>
+
+      <div id="arabic-container" class="arabic-box">
+        <div id="q-arabic" class="arabic-text">تَرْمِيهِمْ بِحِجَارَةٍ</div>
+        <div id="q-translit" class="arabic-translit">Mim sukun (مْ) bertemu Ba' (ب)</div>
+      </div>
+
+      <div id="options-container" class="options-grid"></div>
+
+      <!-- Kotak Pembahasan -->
+      <div id="explanation-box" class="explanation-box">
+        <div id="exp-header" class="exp-header">Pembahasan</div>
+        <div id="exp-detail" class="exp-detail"></div>
+        <div class="syahid-card">
+          <div class="syahid-title">Syahid Matan Tuhfatul Athfal</div>
+          <div id="syahid-arabic" class="syahid-arabic"></div>
+          <div id="syahid-meaning" class="syahid-meaning"></div>
+        </div>
+      </div>
+
+      <div class="next-wrap">
+        <button id="next-btn" class="btn-primary" style="display:none;" onclick="nextQuestion()">Soal Berikutnya</button>
+      </div>
+    </div>
+
+    <!-- Layar Hasil -->
+    <div id="result-screen" class="screen result-box">
+      <h2>Alhamdulillah, Selesai!</h2>
+      <p style="margin-bottom:16px; color:var(--text-muted);">Berikut hasil latihanmu pada materi Hukum Mim Sukun:</p>
+
+      <div class="score-circle">
+        <span id="final-score" class="score-num">100</span>
+        <span class="score-label">NILAI AKHIR</span>
+      </div>
+
+      <p id="result-feedback" style="font-weight:600; font-size:1.05rem; margin-bottom:12px;"></p>
+
+      <div class="ringkasan-matan">
+        <h3>Ringkasan 3 Hukum Mim Sukun:</h3>
+        <ul>
+          <li><strong>Ikhfa Syafawi (1 huruf):</strong> Mim sukun bertemu huruf <strong>ب</strong> (dibaca samar disertai ghunnah).</li>
+          <li><strong>Idgham Mitslain / Mimi (1 huruf):</strong> Mim sukun bertemu huruf <strong>م</strong> (dibaca melebur disertai ghunnah).</li>
+          <li><strong>Idzhar Syafawi (26 huruf):</strong> Mim sukun bertemu sisa huruf hijaiyah selain ب dan م (dibaca jelas tanpa dengung, terutama hati-hati saat bertemu <strong>و</strong> dan <strong>ف</strong>).</li>
+        </ul>
+      </div>
+
+      <button class="btn-primary" onclick="resetGame()">Main Lagi</button>
+    </div>
+  </div>
+</main>
+
+<footer>
+  By Tahsin Ummahat Bunyu
+</footer>
+
+<script>
+  const syahidData = {
+    umum: {
+      arabic: "وَالْمِيمُ إِنْ تَسْكُنْ تَجِي قَبْلَ الْهِجَا ۞ لَا أَلِفٍ لَيِّنَةٍ لِذِي الْحِجَا\nأَحْكَامُهَا ثَلَاثَةٌ لِمَنْ ضَبَطْ ۞ إِخْفَاءٌ ادْغَامٌ وَإِظْهَارٌ فَقَطْ",
+      meaning: "“Dan Mim apabila sukun terletak sebelum huruf hijaiyah selain Alif Layyinah (mad) bagi orang yang berakal. Hukumnya ada tiga bagi yang menguasainya: Ikhfa, Idgham, dan Idzhar saja.”"
+    },
+    ikhfa_syafawi: {
+      arabic: "فَالْأَوَّلُ الْإِخْفَاءُ عِنْدَ الْبَاءِ ۞ وَسَمِّهِ الشَّفْوِيَّ لِلْقُرَّاءِ",
+      meaning: "“Maka yang pertama adalah Ikhfa ketika bertemu huruf Ba' (ب), dan namakanlah ia Ikhfa Syafawi menurut para ahli qira'ah.”"
+    },
+    idgham_mitslain: {
+      arabic: "وَالثَّانِ إِدْغَامٌ بِمِثْلِهَا أَتَى ۞ وَسَمِّ إِدْغَامًا صَغِيرًا يَا فَتَى",
+      meaning: "“Dan yang kedua adalah Idgham dengan huruf yang semisal dengannya (Mim bertemu Mim), dan namakanlah Idgham Shaghir wahai pemuda.”"
+    },
+    idzhar_syafawi: {
+      arabic: "وَالثَّالِثُ الْإِظْهَارُ فِي الْبَقِيَّهْ ۞ مِنْ أَحْرُفٍ وَسَمِّهَا شَفْوِيَّهْ",
+      meaning: "“Dan yang ketiga adalah Idzhar pada sisa huruf hijaiyah (selain Ba' dan Mim), serta namakanlah ia Idzhar Syafawi.”"
+    },
+    wawu_fa: {
+      arabic: "وَاحْذَرْ لَدَى وَاوٍ وَفَا أَنْ تَخْتَفِي ۞ لِقُرْبِهَا وَلِاتِّحَادٍ فَاعْرِفِ",
+      meaning: "“Dan berhati-hatilah ketika Mim sukun bertemu huruf Wawu (و) dan Fa' (ف) jangan sampai dibaca samar (ikhfa), karena kedekatan makhraj dengan Fa' dan kesamaan makhraj dengan Wawu, maka ketahuilah!”"
+    }
+  };
+
+  const questionBank = [
+    {
+      category: "Tebak Hukum Bacaan",
+      prompt: "Apa hukum bacaan ketika Mim sukun bertemu Ba' pada lafaz berikut?",
+      arabic: "تَرْمِيهِمْ بِحِجَارَةٍ",
+      translit: "Mim sukun (مْ) bertemu Ba' (ب)",
+      options: ["Ikhfa Syafawi", "Idgham Mitslain", "Idzhar Syafawi", "Iqlab"],
+      answer: "Ikhfa Syafawi",
+      explanation: "Mim sukun (مْ) bertemu huruf Ba' (ب) disebut Ikhfa Syafawi. Cara membacanya adalah menyamarkan bunyi mim di bibir disertai ghunnah (dengung).",
+      syahid: "ikhfa_syafawi"
+    },
+    {
+      category: "Tebak Hukum Bacaan",
+      prompt: "Perhatikan pertemuan Mim sukun berikut. Hukum bacaannya adalah...",
+      arabic: "لَهُمْ مَا يَشَاءُونَ",
+      translit: "Mim sukun (مْ) bertemu Mim berharakat (مَ)",
+      options: ["Idgham Mitslain (Mimi)", "Ikhfa Syafawi", "Idzhar Syafawi", "Idzhar Halqi"],
+      answer: "Idgham Mitslain (Mimi)",
+      explanation: "Mim sukun (مْ) bertemu huruf Mim yang berharakat (مَ) disebut Idgham Mitslain Shaghir atau Idgham Mimi. Dibaca melebur disertai dengung sempurna.",
+      syahid: "idgham_mitslain"
+    },
+    {
+      category: "Tebak Hukum Bacaan",
+      prompt: "Tentukan hukum bacaan pada lafaz Al-Qur'an berikut:",
+      arabic: "أَنْعَمْتَ عَلَيْهِمْ",
+      translit: "Mim sukun (مْ) bertemu Ta' (ت)",
+      options: ["Idzhar Syafawi", "Ikhfa Syafawi", "Idgham Mitslain", "Ikhfa Haqiqi"],
+      answer: "Idzhar Syafawi",
+      explanation: "Mim sukun (مْ) bertemu huruf Ta' (ت) yang merupakan salah satu dari 26 huruf Idzhar Syafawi. Bunyi mim dibaca jelas tanpa dengung.",
+      syahid: "idzhar_syafawi"
+    },
+    {
+      category: "Peringatan Kaidah",
+      prompt: "Saat membaca lafaz berikut, pembaca wajib berhati-hati agar Mim sukun tidak samar karena hukumnya...",
+      arabic: "عَلَيْهِمْ وَلَا الضَّالِّينَ",
+      translit: "Mim sukun (مْ) bertemu Wawu (و)",
+      options: ["Idzhar Syafawi", "Ikhfa Syafawi", "Idgham Bighunnah", "Idgham Mitslain"],
+      answer: "Idzhar Syafawi",
+      explanation: "Mim sukun (مْ) bertemu Wawu (و) hukumnya Idzhar Syafawi. Imam Sulaiman Al-Jamzuri mengingatkan agar tidak menyamarkannya karena kesamaan makhraj kedua bibir.",
+      syahid: "wawu_fa"
+    },
+    {
+      category: "Peringatan Kaidah",
+      prompt: "Apa hukum bacaan pada pertemuan Mim sukun dan Fa' berikut ini?",
+      arabic: "هُمْ فِيهَا خَالِدُونَ",
+      translit: "Mim sukun (مْ) bertemu Fa' (ف)",
+      options: ["Idzhar Syafawi", "Ikhfa Syafawi", "Idgham Mitslain", "Ikhfa Haqiqi"],
+      answer: "Idzhar Syafawi",
+      explanation: "Mim sukun (مْ) bertemu huruf Fa' (ف) wajib dibaca jelas (Idzhar Syafawi) dan tidak boleh disamarkan meskipun makhraj keduanya sangat berdekatan.",
+      syahid: "wawu_fa"
+    },
+    {
+      category: "Tebak Hukum Bacaan",
+      prompt: "Apa hukum bacaan pada lafaz berikut ini?",
+      arabic: "وَمَا هُمْ بِمُؤْمِنِينَ",
+      translit: "Mim sukun (مْ) bertemu Ba' (ب)",
+      options: ["Ikhfa Syafawi", "Idzhar Syafawi", "Idgham Mitslain", "Iqlab"],
+      answer: "Ikhfa Syafawi",
+      explanation: "Mim sukun (مْ) bertemu dengan huruf Ba' (ب). Hukumnya adalah Ikhfa Syafawi, dibaca samar dengan dengung 2 harakat.",
+      syahid: "ikhfa_syafawi"
+    },
+    {
+      category: "Tebak Hukum Bacaan",
+      prompt: "Tentukan hukum bacaan pada pertemuan dua huruf Mim berikut:",
+      arabic: "كَمْ مِنْ فِئَةٍ",
+      translit: "Mim sukun (مْ) bertemu Mim kasrah (مِ)",
+      options: ["Idgham Mitslain (Mimi)", "Idzhar Syafawi", "Ikhfa Syafawi", "Idgham Bilaghunnah"],
+      answer: "Idgham Mitslain (Mimi)",
+      explanation: "Mim sukun (مْ) bertemu huruf semisal yaitu Mim (مِ). Dinamakan Idgham Shaghir / Idgham Mitslain dan wajib disertai ghunnah.",
+      syahid: "idgham_mitslain"
+    },
+    {
+      category: "Tebak Hukum Bacaan",
+      prompt: "Perhatikan lafaz berikut ini. Hukum bacaan Mim sukunnya adalah...",
+      arabic: "لَكُمْ دِينُكُمْ",
+      translit: "Mim sukun (مْ) bertemu Dal (د)",
+      options: ["Idzhar Syafawi", "Ikhfa Syafawi", "Idgham Mitslain", "Ikhfa Haqiqi"],
+      answer: "Idzhar Syafawi",
+      explanation: "Mim sukun (مْ) bertemu huruf Dal (د). Karena Dal bukan huruf Ba' atau Mim, maka dibaca jelas (Idzhar Syafawi).",
+      syahid: "idzhar_syafawi"
+    },
+    {
+      category: "Konsep Matan",
+      prompt: "Mengapa Alif Layyinah (Alif Mad) tidak termasuk huruf yang jatuh setelah Mim sukun?",
+      arabic: "لَا أَلِفٍ لَيِّنَةٍ لِذِي الْحِجَا",
+      translit: "Kaidah dalam bait pertama Bab Mim Sukun",
+      options: ["Karena Alif sukun sebelumnya selalu berharakat fathah", "Karena Alif termasuk huruf Halqi", "Karena Alif hukumnya Iqlab", "Karena Alif dibaca Idgham"],
+      answer: "Karena Alif sukun sebelumnya selalu berharakat fathah",
+      explanation: "Dalam bahasa Arab dan kaidah tajwid, Alif Layyinah (Alif Mad) selalu dalam keadaan sukun dan huruf sebelumnya wajib berharakat fathah, sehingga tidak mungkin jatuh setelah Mim yang sukun.",
+      syahid: "umum"
+    },
+    {
+      category: "Tebak Hukum Bacaan",
+      prompt: "Apa hukum bacaan ketika Mim sukun bertemu Ba' pada lafaz berikut?",
+      arabic: "إِنَّ رَبَّهُمْ بِهِمْ",
+      translit: "Mim sukun (مْ) bertemu Ba' (ب)",
+      options: ["Ikhfa Syafawi", "Idgham Mitslain", "Idzhar Syafawi", "Idzhar Halqi"],
+      answer: "Ikhfa Syafawi",
+      explanation: "Mim sukun (مْ) bertemu huruf Ba' (ب) disebut Ikhfa Syafawi karena makhraj kedua huruf sama-sama berasal dari dua bibir (Syafatain).",
+      syahid: "ikhfa_syafawi"
+    },
+    {
+      category: "Tebak Hukum Bacaan",
+      prompt: "Tentukan hukum bacaan pada lafaz Al-Qur'an berikut:",
+      arabic: "أَطْعَمَهُمْ مِنْ جُوعٍ",
+      translit: "Mim sukun (مْ) bertemu Mim (مِ)",
+      options: ["Idgham Mitslain (Mimi)", "Idzhar Syafawi", "Ikhfa Syafawi", "Idgham Bighunnah"],
+      answer: "Idgham Mitslain (Mimi)",
+      explanation: "Mim sukun (مْ) bertemu huruf Mim (مِ). Bunyi mim pertama dileburkan ke mim kedua dengan dengung.",
+      syahid: "idgham_mitslain"
+    },
+    {
+      category: "Tebak Hukum Bacaan",
+      prompt: "Perhatikan pertemuan Mim sukun dan Nun berikut ini:",
+      arabic: "أَلَمْ نَشْرَحْ",
+      translit: "Mim sukun (مْ) bertemu Nun (ن)",
+      options: ["Idzhar Syafawi", "Idgham Mitslain", "Ikhfa Syafawi", "Idgham Bighunnah"],
+      answer: "Idzhar Syafawi",
+      explanation: "Mim sukun (مْ) bertemu huruf Nun (ن) hukumnya Idzhar Syafawi. Dibaca jelas dari dua bibir tanpa ditahan atau didengungkan.",
+      syahid: "idzhar_syafawi"
+    }
+  ];
+
+  let totalQuestions = 5;
+  let currentQuestions = [];
+  let currentIndex = 0;
+  let score = 0;
+
+  function selectCount(count, btn) {
+    totalQuestions = count;
+    document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+  }
+
+  function shuffle(array) {
+    const arr = [...array];
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
+  function switchScreen(screenId) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(screenId).classList.add('active');
+  }
+
+  function startGame() {
+    currentQuestions = shuffle(questionBank).slice(0, totalQuestions);
+    currentIndex = 0;
+    score = 0;
+    switchScreen('quiz-screen');
+    renderQuestion();
+  }
+
+  function renderQuestion() {
+    const q = currentQuestions[currentIndex];
+    document.getElementById('progress-text').textContent = `Soal ${currentIndex + 1} / ${totalQuestions}`;
+    document.getElementById('score-text').textContent = `Skor: ${score}`;
+    document.getElementById('q-category').textContent = q.category;
+    document.getElementById('q-prompt').textContent = q.prompt;
+    document.getElementById('q-arabic').textContent = q.arabic;
+    document.getElementById('q-translit').textContent = q.translit;
+
+    const expBox = document.getElementById('explanation-box');
+    expBox.classList.remove('show');
+    document.getElementById('next-btn').style.display = 'none';
+
+    const optionsContainer = document.getElementById('options-container');
+    optionsContainer.innerHTML = '';
+
+    const shuffledOptions = shuffle(q.options);
+    shuffledOptions.forEach(opt => {
+      const btn = document.createElement('button');
+      btn.className = 'option-btn';
+      btn.textContent = opt;
+      btn.onclick = () => checkAnswer(opt, btn);
+      optionsContainer.appendChild(btn);
+    });
+  }
+
+  function checkAnswer(selected, clickedBtn) {
+    const q = currentQuestions[currentIndex];
+    const isCorrect = selected === q.answer;
+    const allBtns = document.querySelectorAll('.option-btn');
+
+    allBtns.forEach(btn => {
+      btn.disabled = true;
+      if (btn.textContent === q.answer) {
+        btn.classList.add('correct');
+      }
+    });
+
+    const expHeader = document.getElementById('exp-header');
+    if (isCorrect) {
+      score++;
+      document.getElementById('score-text').textContent = `Skor: ${score}`;
+      expHeader.textContent = "MasyaAllah, Jawaban Benar!";
+      expHeader.className = "exp-header is-correct";
+    } else {
+      clickedBtn.classList.add('wrong');
+      expHeader.textContent = `Kurang Tepat — Jawaban Benar: ${q.answer}`;
+      expHeader.className = "exp-header is-wrong";
+    }
+
+    document.getElementById('exp-detail').textContent = q.explanation;
+
+    const syahid = syahidData[q.syahid];
+    document.getElementById('syahid-arabic').innerHTML = syahid.arabic.replace(/\n/g, '<br>');
+    document.getElementById('syahid-meaning').textContent = syahid.meaning;
+
+    document.getElementById('explanation-box').classList.add('show');
+
+    const nextBtn = document.getElementById('next-btn');
+    nextBtn.textContent = currentIndex < totalQuestions - 1 ? "Soal Berikutnya" : "Lihat Hasil Akhir";
+    nextBtn.style.display = 'inline-block';
+  }
+
+  function nextQuestion() {
+    currentIndex++;
+    if (currentIndex < totalQuestions) {
+      renderQuestion();
+    } else {
+      showResult();
+    }
+  }
+
+  function showResult() {
+    switchScreen('result-screen');
+    const finalPercent = Math.round((score / totalQuestions) * 100);
+    document.getElementById('final-score').textContent = finalPercent;
+
+    let feedback = "";
+    if (finalPercent === 100) {
+      feedback = "Mumtaz! Pemahamanmu tentang Hukum Mim Sukun sangat luar biasa.";
+    } else if (finalPercent >= 70) {
+      feedback = "Jayyid Jiddan! Terus muroja'ah bait matan Tuhfatul Athfal agar semakin mantap.";
+    } else {
+      feedback = "Tetap semangat belajar! Ulangi latihan dan perhatikan syahid matannya.";
+    }
+    document.getElementById('result-feedback').textContent = `${feedback} (${score} benar dari ${totalQuestions} soal)`;
+  }
+
+  function resetGame() {
+    switchScreen('start-screen');
+  }
+</script>
+
+</body>
+</html>
